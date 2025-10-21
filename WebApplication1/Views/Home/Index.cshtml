@@ -1,0 +1,235 @@
+﻿@{
+    ViewData["Title"] = "BloodConnect";
+}
+
+<!-- ========================================
+        HERO SECTION
+        CODE: Real-time Statistics Display
+        API: /api/stats (GET platform statistics)
+        ======================================== -->
+<section class="text-center mb-12">
+    <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-4">
+        KNUST Students <span class="bg-gradient-to-r from-red-600 to-yellow-600 bg-clip-text text-transparent">Saving Lives</span>
+    </h1>
+    <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+        Connect with fellow KNUST students. Donate blood, save lives within our campus community.
+    </p>
+
+    <!-- ⚠️ CODE: Update these stats from /api/stats -->
+    <div class="grid grid-cols-3 gap-4 max-w-3xl mx-auto mb-12" id="statsContainer">
+        <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow border-t-4 border-red-500">
+            <div class="text-3xl font-bold text-red-600 mb-1" id="livesSaved">2,450+</div>
+            <div class="text-gray-600 text-sm">Lives Saved</div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow border-t-4 border-yellow-500">
+            <div class="text-3xl font-bold text-yellow-600 mb-1" id="studentDonors">1,320+</div>
+            <div class="text-gray-600 text-sm">Student Donors</div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow border-t-4 border-green-500">
+            <div class="text-3xl font-bold text-green-600 mb-1" id="thisMonth">156</div>
+            <div class="text-gray-600 text-sm">This Month</div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+        TAB NAVIGATION
+        CODE: State Management for View Switching
+        ======================================== -->
+<div class="flex justify-center mb-8">
+    <div class="bg-white rounded-full p-1 shadow-md inline-flex">
+        <button id="findTab" class="tab-btn active px-6 py-3 rounded-full font-semibold transition-all">
+            Find Donor
+        </button>
+        <button id="requestTab" class="tab-btn px-6 py-3 rounded-full font-semibold transition-all text-gray-600 hover:text-gray-900">
+            Request Blood
+        </button>
+    </div>
+</div>
+
+<!-- ========================================
+        SEARCH/FILTER SECTION
+        CODE: Search & Filter Logic
+        API: /api/search (POST search criteria)
+        RETURNS: Filtered donor list or requests
+        ======================================== -->
+<section class="max-w-4xl mx-auto mb-12">
+    <div class="bg-white rounded-3xl shadow-xl p-8 border-t-4 border-yellow-400">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4" id="searchTitle">
+            Find a Blood Donor
+        </h3>
+        <form id="searchForm">
+            <div class="grid md:grid-cols-3 gap-4 mb-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Blood Type</label>
+                    <select id="bloodType" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                        <option value="">Select Type</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Hall of Residence</label>
+                    <select id="hall" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                        <option value="">All Halls</option>
+                        <option value="Unity Hall">Unity Hall</option>
+                        <option value="Katanga Hall">Katanga Hall</option>
+                        <option value="University Hall">University Hall</option>
+                        <option value="Republic Hall">Republic Hall</option>
+                        <option value="Independence Hall">Independence Hall</option>
+                        <option value="Queen Elizabeth Hall">Queen Elizabeth Hall</option>
+                        <option value="Africa Hall">Africa Hall</option>
+                        <option value="Unity Hall (Conti)">Unity Hall (Conti)</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <!-- ⚠️ CODE: Handle search/filter submission -->
+                    <button type="submit" class="w-full px-6 py-3 bg-gradient-to-r from-red-500 to-yellow-500 text-white rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all flex items-center justify-center">
+                        <i data-lucide="search" style="width: 20px; height: 20px;" class="mr-2"></i>
+                        Search
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Request Form (Hidden by default) -->
+        <div id="requestNote" class="hidden mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-xl">
+            <p class="text-sm text-gray-700 mb-3">
+                <strong>Note:</strong> Your request will be verified by KNUST Health Services before posting.
+            </p>
+            <button id="createRequestBtn" class="px-6 py-2 bg-yellow-500 text-white rounded-lg font-semibold hover:bg-yellow-600 transition-colors">
+                Create Request
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+        URGENT REQUESTS SECTION
+        CODE: Display Active Blood Requests
+        API: /api/urgent-requests (GET paginated)
+        INCLUDES: Student verification status
+        ======================================== -->
+<section class="mb-12">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-3xl font-bold text-gray-900">Urgent Requests from Students</h2>
+        <button class="text-red-600 font-semibold flex items-center hover:text-red-700">
+            View All <i data-lucide="chevron-right" style="width: 20px; height: 20px;"></i>
+        </button>
+    </div>
+    <!-- ⚠️ CODE: Populate this container with data from /api/urgent-requests -->
+    <div class="grid md:grid-cols-3 gap-6" id="urgentRequestsContainer">
+        <!-- Sample Card - Replace with dynamic data -->
+        <div class="request-card bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow p-6 border-l-4 border-red-500">
+            <div class="flex items-start justify-between mb-4">
+                <div class="bg-red-100 text-red-600 px-4 py-2 rounded-full font-bold text-2xl">
+                    O-
+                </div>
+                <div class="text-right">
+                    <span class="inline-block bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full mb-1">
+                        ✓ Verified
+                    </span>
+                    <div class="text-xs text-gray-500">2 hours ago</div>
+                </div>
+            </div>
+            <h3 class="font-semibold text-gray-900 mb-1">Anonymous</h3>
+            <div class="text-sm text-gray-600 mb-2">Computer Engineering</div>
+            <div class="flex items-center text-gray-600 text-sm mb-2">
+                <i data-lucide="map-pin" style="width: 16px; height: 16px;" class="mr-1"></i>
+                Unity Hall
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-4 border-t">
+                <span class="text-sm text-gray-600">2 units needed</span>
+                <button class="respond-btn px-4 py-2 bg-red-50 text-red-600 rounded-lg font-semibold hover:bg-red-100 transition-colors">
+                    I Can Help
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+        BLOOD DRIVES SECTION
+        CODE: Display Upcoming Campus Events
+        API: /api/blood-drives (GET upcoming events)
+        INCLUDES: Registration status
+        ======================================== -->
+<section class="mb-12">
+    <h2 class="text-3xl font-bold text-gray-900 mb-6">Upcoming Campus Blood Drives</h2>
+    <!-- ⚠️ CODE: Populate this container with data from /api/blood-drives -->
+    <div class="grid md:grid-cols-2 gap-6" id="bloodDrivesContainer">
+        <!-- Sample Card - Replace with dynamic data -->
+        <div class="drive-card bg-gradient-to-br from-white to-yellow-50 rounded-2xl shadow-md hover:shadow-xl transition-shadow p-6 border-t-4 border-yellow-400">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <h3 class="font-bold text-xl text-gray-900 mb-2">KNUST Health Week</h3>
+                    <div class="flex items-center text-gray-600 mb-2">
+                        <i data-lucide="calendar" style="width: 16px; height: 16px;" class="mr-2"></i>
+                        Oct 25, 2025
+                    </div>
+                    <div class="flex items-center text-gray-600 mb-2">
+                        <i data-lucide="map-pin" style="width: 16px; height: 16px;" class="mr-2"></i>
+                        Great Hall
+                    </div>
+                    <div class="text-sm text-gray-500">
+                        Organized by: SRC Health Committee
+                    </div>
+                </div>
+                <div class="bg-white px-3 py-1 rounded-full text-sm font-semibold text-green-600 border border-green-200">
+                    45 slots left
+                </div>
+            </div>
+            <button class="register-btn w-full mt-4 px-6 py-3 bg-gradient-to-r from-red-500 to-yellow-500 text-white rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all">
+                Register Now
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================
+        DONATION HISTORY SECTION
+        CODE: Personal Donation Records
+        API: /api/user/donations (GET user's history)
+        DISPLAY: Past donations, badges earned
+        ======================================== -->
+<section class="bg-gradient-to-br from-white to-red-50 rounded-3xl shadow-xl p-8 border-t-4 border-red-500">
+    <h2 class="text-2xl font-bold text-gray-900 mb-6">Your Impact</h2>
+    <!-- ⚠️ CODE: Update these values from /api/user/donations -->
+    <div class="grid md:grid-cols-4 gap-6" id="impactContainer">
+        <div class="text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-red-500 to-yellow-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="droplet" style="width: 32px; height: 32px; fill: currentColor;" class="text-white"></i>
+            </div>
+            <div class="text-2xl font-bold text-gray-900" id="userDonations">5</div>
+            <div class="text-sm text-gray-600">Donations</div>
+        </div>
+        <div class="text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-yellow-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="heart" style="width: 32px; height: 32px; fill: currentColor;" class="text-white"></i>
+            </div>
+            <div class="text-2xl font-bold text-gray-900" id="livesSavedByUser">15</div>
+            <div class="text-sm text-gray-600">Lives Saved</div>
+        </div>
+        <div class="text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-yellow-500 rounded-full flex items-center justify-center mx-auto mb-3 text-3xl">
+                🏆
+            </div>
+            <div class="text-2xl font-bold text-gray-900" id="badgesEarned">3</div>
+            <div class="text-sm text-gray-600">Badges Earned</div>
+        </div>
+        <div class="text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="users" style="width: 32px; height: 32px;" class="text-white"></i>
+            </div>
+            <div class="text-2xl font-bold text-gray-900" id="campusRank">#12</div>
+            <div class="text-sm text-gray-600">Campus Rank</div>
+        </div>
+    </div>
+</section>
+

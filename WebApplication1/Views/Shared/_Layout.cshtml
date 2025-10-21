@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - KNUST Blood Donation Platform</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <!-- <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /> -->
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-red-50 via-white to-yellow-50">
+
+    <!-- ========================================
+         HEADER SECTION
+         CODE: Authentication, User Profile Display
+         API: /api/auth/user (GET current user)
+         ======================================== -->
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b-2 border-yellow-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-br from-red-600 to-yellow-500 p-2 rounded-xl">
+                        <i data-lucide="droplet" class="text-white" style="width: 28px; height: 28px; fill: currentColor;"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold bg-gradient-to-r from-red-600 to-yellow-600 bg-clip-text text-transparent block">
+                            BloodConnect
+                        </span>
+                        <span class="text-xs text-gray-600 flex items-center">
+                            <i data-lucide="graduation-cap" style="width: 12px; height: 12px;" class="mr-1"></i>
+                            KNUST Students Only
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-red-600 transition-colors font-medium">Dashboard</a>
+                    <a href="#" class="text-gray-700 hover:text-red-600 transition-colors font-medium">My Donations</a>
+                    <a href="#" class="text-gray-700 hover:text-red-600 transition-colors font-medium">History</a>
+                </nav>
+
+                <!-- User Profile & Notifications -->
+                <!-- ⚠️ CODE: Populate with actual user data from /api/auth/user -->
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 hover:bg-gray-100 rounded-full transition-colors" id="notificationBtn">
+                        <i data-lucide="bell" style="width: 20px; height: 20px;" class="text-gray-600"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    <div class="hidden md:flex items-center space-x-3 bg-gray-50 rounded-full px-4 py-2">
+                        <div class="w-8 h-8 bg-gradient-to-br from-red-500 to-yellow-500 rounded-full flex items-center justify-center text-white font-bold" id="userAvatar">
+                            JD
+                        </div>
+                        <div class="text-left">
+                            <div class="text-sm font-semibold text-gray-900" id="userName">John Doe</div>
+                            <div class="text-xs text-gray-500" id="userID">ID: 20123456</div>
+                        </div>
+                        <button class="p-1 hover:bg-gray-200 rounded-full" id="logoutBtn">
+                            <i data-lucide="log-out" style="width: 16px; height: 16px;" class="text-gray-600"></i>
+                        </button>
+                    </div>
+                    <button class="md:hidden" id="mobileMenuBtn">
+                        <i data-lucide="menu" style="width: 24px; height: 24px;" id="menuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-white border-t" id="mobileMenu">
+            <nav class="px-4 py-4 space-y-3">
+                <div class="flex items-center space-x-3 pb-3 border-b">
+                    <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-yellow-500 rounded-full flex items-center justify-center text-white font-bold">
+                        JD
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold">John Doe</div>
+                        <div class="text-xs text-gray-500">ID: 20123456</div>
+                    </div>
+                </div>
+                <a href="#" class="block text-gray-700 hover:text-red-600 font-medium">Dashboard</a>
+                <a href="#" class="block text-gray-700 hover:text-red-600 font-medium">My Donations</a>
+                <a href="#" class="block text-gray-700 hover:text-red-600 font-medium">History</a>
+                <button class="w-full text-left text-red-600 font-medium flex items-center">
+                    <i data-lucide="log-out" style="width: 16px; height: 16px;" class="mr-2"></i>
+                    Logout
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================
+         MAIN CONTENT
+         ======================================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        @RenderBody()
+    </main>
+
+    <!-- ========================================
+         FOOTER SECTION
+         CODE: Static content with links
+         ======================================== -->
+    <footer class="bg-gray-900 text-white mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="droplet" style="width: 24px; height: 24px; fill: currentColor;" class="text-red-500"></i>
+                        <span class="text-xl font-bold">BloodConnect</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-3">
+                        KNUST's official student blood donation platform.
+                    </p>
+                    <div class="flex items-center text-yellow-400 text-sm">
+                        <i data-lucide="graduation-cap" style="width: 16px; height: 16px;" class="mr-2"></i>
+                        For KNUST Students Only
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Eligibility</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact SRC</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center">
+                            <i data-lucide="phone" style="width: 16px; height: 16px;" class="mr-2"></i>
+                            KNUST Health Services
+                        </li>
+                        <li>+233 123 456 789</li>
+                        <li>bloodconnect@knust.edu.gh</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2025 BloodConnect KNUST. Powered by SRC Health Committee.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <!-- <script src="~/js/site.js" asp-append-version="true"></script> -->
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

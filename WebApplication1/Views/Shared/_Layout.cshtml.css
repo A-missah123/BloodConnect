@@ -1,0 +1,226 @@
+﻿/* ========================================
+   BLOODCONNECT CUSTOM STYLES
+   ======================================== */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Tab Button Styles */
+.tab-btn {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+    .tab-btn.active {
+        background: linear-gradient(to right, #ef4444, #eab308);
+        color: white;
+        box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.3);
+    }
+
+    .tab-btn:not(.active):hover {
+        background-color: rgba(239, 68, 68, 0.05);
+    }
+
+/* Request Card Styles */
+.request-card {
+    animation: fadeIn 0.5s ease;
+    transition: all 0.3s ease;
+}
+
+    .request-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .request-card .respond-btn {
+        transition: all 0.3s ease;
+    }
+
+        .request-card .respond-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.2);
+        }
+
+/* Blood Drive Card Styles */
+.drive-card {
+    animation: fadeIn 0.6s ease;
+    transition: all 0.3s ease;
+}
+
+    .drive-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .drive-card .register-btn {
+        transition: all 0.3s ease;
+    }
+
+        .drive-card .register-btn:hover {
+            transform: scale(1.02);
+        }
+
+/* Stats Cards Animation */
+#statsContainer > div {
+    animation: fadeIn 0.8s ease;
+    cursor: pointer;
+}
+
+    #statsContainer > div:hover {
+        animation: pulse 0.6s ease infinite;
+    }
+
+/* Impact Section Styles */
+#impactContainer > div {
+    animation: fadeIn 1s ease;
+    transition: transform 0.3s ease;
+}
+
+    #impactContainer > div:hover {
+        transform: scale(1.1);
+    }
+
+/* Mobile Menu Animation */
+#mobileMenu {
+    animation: slideIn 0.3s ease;
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(to right, #dc2626, #eab308);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Loading Spinner */
+.spinner {
+    border: 3px solid rgba(239, 68, 68, 0.1);
+    border-top: 3px solid #ef4444;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #ef4444, #eab308);
+    border-radius: 5px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(to bottom, #dc2626, #ca8a04);
+    }
+
+/* Button Hover Effects */
+button {
+    cursor: pointer;
+    user-select: none;
+}
+
+    button:active {
+        transform: scale(0.98);
+    }
+
+/* Form Focus States */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+}
+
+/* Notification Badge Pulse */
+#notificationBtn .bg-red-500 {
+    animation: pulse 2s ease infinite;
+}
+
+/* Verified Badge */
+.verified-badge {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Empty State Styles */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6b7280;
+}
+
+    .empty-state svg {
+        opacity: 0.3;
+        margin: 0 auto 20px;
+    }
+
+/* Tooltip Styles */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+    .tooltip .tooltiptext {
+        visibility: hidden;
+        width: 120px;
+        background-color: #1f2937;
+        color: #fff;
+        text-align: center;
+        border-radius:
